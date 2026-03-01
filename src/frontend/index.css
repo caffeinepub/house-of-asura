@@ -1,0 +1,430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────
+   FONTS – Self-hosted via public/assets/fonts
+   ───────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/assets/fonts/MonaSans[wdth,wght].woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS (OKLCH raw values)
+   ───────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* HOA Dark Theme */
+    --background: 0.06 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.1 0 0;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.12 0 0;
+    --popover-foreground: 0.97 0 0;
+
+    /* Primary = yellow gold */
+    --primary: 0.82 0.18 85;
+    --primary-foreground: 0.06 0 0;
+
+    /* Secondary = dark surface */
+    --secondary: 0.13 0 0;
+    --secondary-foreground: 0.97 0 0;
+
+    /* Muted */
+    --muted: 0.15 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    /* Accent = red */
+    --accent: 0.48 0.22 27;
+    --accent-foreground: 0.97 0 0;
+
+    /* Destructive */
+    --destructive: 0.48 0.22 27;
+    --destructive-foreground: 0.97 0 0;
+
+    /* Borders */
+    --border: 0.2 0 0;
+    --input: 0.18 0 0;
+    --ring: 0.82 0.18 85;
+
+    /* Charts */
+    --chart-1: 0.82 0.18 85;
+    --chart-2: 0.48 0.22 27;
+    --chart-3: 0.6 0.15 50;
+    --chart-4: 0.3 0.1 20;
+    --chart-5: 0.7 0.12 80;
+
+    /* Sidebar */
+    --sidebar: 0.08 0 0;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.82 0.18 85;
+    --sidebar-primary-foreground: 0.06 0 0;
+    --sidebar-accent: 0.13 0 0;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.2 0 0;
+    --sidebar-ring: 0.82 0.18 85;
+
+    /* Brand specific */
+    --hoa-yellow: 0.82 0.18 85;
+    --hoa-red: 0.48 0.22 27;
+    --hoa-gold: 0.76 0.15 78;
+    --hoa-deep-red: 0.35 0.18 27;
+    --hoa-surface: 0.1 0 0;
+    --hoa-surface-2: 0.14 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", sans-serif;
+    background-color: #080808;
+    color: #f5f5f5;
+    overflow-x: hidden;
+  }
+
+  /* Grain/noise overlay on entire page */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+  }
+}
+
+/* ─────────────────────────────────────────
+   TYPOGRAPHY UTILITIES
+   ───────────────────────────────────────── */
+.font-display {
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+.font-body {
+  font-family: "Cabinet Grotesk", sans-serif;
+}
+
+.font-mono-brand {
+  font-family: "Mona Sans", sans-serif;
+  font-stretch: condensed;
+}
+
+/* ─────────────────────────────────────────
+   BRAND GRADIENT UTILITIES
+   ───────────────────────────────────────── */
+.text-gradient-fire {
+  background: linear-gradient(135deg, #FFD700 0%, #FF6B00 50%, #CC2200 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient-fire {
+  border: 1px solid;
+  border-image: linear-gradient(135deg, #FFD700, #CC2200) 1;
+}
+
+/* ─────────────────────────────────────────
+   GLOW EFFECTS
+   ───────────────────────────────────────── */
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 215, 0, 0.05);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(204, 34, 0, 0.3), 0 0 60px rgba(204, 34, 0, 0.1);
+}
+
+.text-glow-yellow {
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+   ───────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes ember-rise {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.2); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 35px rgba(255, 215, 0, 0.5), 0 0 70px rgba(204, 34, 0, 0.2); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 5s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────
+   SCROLL ANIMATIONS (Intersection Observer)
+   ───────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+
+/* ─────────────────────────────────────────
+   PRODUCT CARD 3D TILT
+   ───────────────────────────────────────── */
+.product-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ─────────────────────────────────────────
+   CUSTOM SCROLLBAR
+   ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CC2200;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD700;
+}
+
+/* ─────────────────────────────────────────
+   SECTION DIVIDER
+   ───────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #CC2200 30%, #FFD700 50%, #CC2200 70%, transparent);
+  opacity: 0.4;
+}
+
+/* ─────────────────────────────────────────
+   NAV LINK HOVER
+   ───────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  font-family: "Mona Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #aaaaaa;
+  transition: color 0.2s;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #FFD700;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #FFD700;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────
+   CTA BUTTON
+   ───────────────────────────────────────── */
+.btn-fire {
+  position: relative;
+  border: 1.5px solid #CC2200;
+  color: #FFD700;
+  background: transparent;
+  font-family: "Mona Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+
+.btn-fire::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #CC2200;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.btn-fire:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-fire:hover {
+  color: #ffffff;
+}
+
+.btn-fire > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─────────────────────────────────────────
+   FILTER TABS
+   ───────────────────────────────────────── */
+.filter-tab {
+  font-family: "Mona Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid #222222;
+  color: #888888;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-tab:hover {
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+.filter-tab.active {
+  border-color: #FFD700;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.05);
+}
+
+/* ─────────────────────────────────────────
+   CRAFT CARD
+   ───────────────────────────────────────── */
+.craft-card {
+  border: 1px solid #1a1a1a;
+  background: #0d0d0d;
+  padding: 2.5rem 2rem;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.craft-card:hover {
+  border-color: rgba(255, 215, 0, 0.3);
+  transform: translateY(-4px);
+}
